@@ -13,12 +13,38 @@ const EXAMPLE_ACCOUNTS = [
     username: "yolchi_demo_student",
     password: "Student123",
     icon: UserRound,
+    token: "demo-student",
+    user: {
+      id: "demo-student",
+      username: "yolchi_demo_student",
+      firstName: "Demo",
+      lastName: "o'quvchi",
+      fullName: "Demo o'quvchi",
+      email: "student.demo@yolchi.uz",
+      role: "student",
+      plan: "free",
+    },
   },
   {
     role: "Ustoz",
     username: "yolchi_demo_teacher",
     password: "Teacher123",
     icon: GraduationCap,
+    token: "demo-teacher",
+    user: {
+      id: "demo-teacher",
+      username: "yolchi_demo_teacher",
+      firstName: "Demo",
+      lastName: "ustoz",
+      fullName: "Demo ustoz",
+      email: "teacher.demo@yolchi.uz",
+      role: "teacher",
+      plan: "free",
+      teacherVerification: {
+        status: "approved",
+        subject: "Matematika",
+      },
+    },
   },
 ];
 
@@ -32,6 +58,16 @@ export default function LoginPage({ onSuccess }) {
   const handleLoginSubmit = async (e) => {
     e.preventDefault();
     setError("");
+
+    const cleanUsername = username.trim();
+    const demoAccount = EXAMPLE_ACCOUNTS.find(
+      (account) => account.username === cleanUsername && account.password === password
+    );
+    if (demoAccount) {
+      onSuccess(demoAccount.token, demoAccount.user);
+      return;
+    }
+
     setLoading(true);
     try {
       const data = await apiRequest("/api/auth/login", {
@@ -121,9 +157,8 @@ export default function LoginPage({ onSuccess }) {
                     key={account.role}
                     type="button"
                     onClick={() => {
-                      setUsername(account.username);
-                      setPassword(account.password);
                       setError("");
+                      onSuccess(account.token, account.user);
                     }}
                     className="flex items-center gap-2.5 rounded-[10px] border border-[#232B3E] bg-[#0B0E14] px-3 py-2.5 text-left transition-colors hover:border-[#5B6CFA]"
                   >

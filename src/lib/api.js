@@ -17,6 +17,10 @@ function normalizeDjangoUrl(path) {
 }
 
 export async function apiRequest(path, options = {}, token) {
+  if (typeof token === "string" && token.startsWith("demo-")) {
+    return {};
+  }
+
   const headers = new Headers(options.headers || {});
 
   if (

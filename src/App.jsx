@@ -65,6 +65,10 @@ function writeStorage(key, value) {
   } catch {
     return false;
   }
+}
+
+function isDemoToken(value) {
+  return typeof value === "string" && value.startsWith("demo-");
   return true;
 }
 
@@ -410,6 +414,7 @@ function AppRoutes() {
   }, []);
 
   const fetchCatalog = useCallback(async (activeToken = token) => {
+    if (isDemoToken(activeToken)) return;
     try {
       const [unis, flds] = await Promise.all([
         apiRequest("/api/universities"),
@@ -434,6 +439,7 @@ function AppRoutes() {
   }, [token]);
 
   const fetchMessages = useCallback(async (activeToken) => {
+    if (isDemoToken(activeToken)) return;
     try {
       const data = await apiRequest("/api/messages", {}, activeToken);
       setMessages(
@@ -453,7 +459,7 @@ function AppRoutes() {
   }, [fetchCatalog]);
 
   useEffect(() => {
-    if (!token) return;
+    if (!token || isDemoToken(token)) return;
     apiRequest("/api/auth/profile", {}, token)
       .then((res) => {
         if (res?.user) updateUser(res.user);
@@ -475,7 +481,7 @@ function AppRoutes() {
   }, [token, fetchMessages, updateUser]);
 
   useEffect(() => {
-    if (!token) return;
+    if (!token || isDemoToken(token)) return;
     const timer = window.setInterval(() => {
       fetchCatalog();
       fetchMessages(token);
@@ -488,12 +494,12 @@ function AppRoutes() {
     setToken(newToken);
     updateUser(authUser);
     setProfileError("");
-    fetchCatalog(newToken);
+    if (!isDemoToken(newToken)) fetchCatalog(newToken);
     navigate("/overview");
   };
 
   const handleLogout = async () => {
-    if (token) {
+    if (token && !isDemoToken(token)) {
       apiRequest("/api/auth/logout", { method: "POST" }, token).catch((error) => {
         console.error("Chiqish so'rovi serverda bajarilmadi.", error);
       });
@@ -512,6 +518,10 @@ function AppRoutes() {
   const handleTogglePro = async () => {
     if (!token || !user) return;
     const nextPlan = user.plan === "pro" ? "free" : "pro";
+    if (isDemoToken(token)) {
+      updateUser({ ...user, plan: nextPlan });
+      return;
+    }
     const data = await apiRequest(
       "/api/auth/upgrade-plan",
       {
