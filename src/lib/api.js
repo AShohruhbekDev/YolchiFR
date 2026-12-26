@@ -34,10 +34,18 @@ export async function apiRequest(path, options = {}, token) {
     headers.set("Authorization", `Bearer ${token}`);
   }
 
-  const res = await fetch(normalizeDjangoUrl(path), {
-    ...options,
-    headers,
-  });
+  let res;
+  try {
+    res = await fetch(normalizeDjangoUrl(path), {
+      ...options,
+      headers,
+    });
+  } catch (error) {
+    if (error instanceof TypeError) {
+      throw new ApiError("Server bilan aloqa o'rnatib bo'lmadi.", 0);
+    }
+    throw error;
+  }
 
   if (res.status === 204) return undefined;
 
