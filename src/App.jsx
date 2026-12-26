@@ -208,21 +208,12 @@ function asList(value, key) {
 
 function BrandLogo({ size = 28 }) {
   return (
-    <span
-      className="inline-flex shrink-0 items-center justify-center rounded-[10px] bg-[#5B6CFA] text-white"
+    <img
+      src="/logo.jpeg"
+      alt="Yo'lchi"
+      className="inline-flex shrink-0 rounded-[10px] object-cover"
       style={{ width: size, height: size }}
-      aria-hidden="true"
-    >
-      <svg width={Math.round(size * 0.56)} height={Math.round(size * 0.56)} viewBox="0 0 24 24" fill="none">
-        <path
-          d="M12 2L14.8 9.2L22 12L14.8 14.8L12 22L9.2 14.8L2 12L9.2 9.2L12 2Z"
-          stroke="currentColor"
-          strokeWidth="1.8"
-          strokeLinejoin="round"
-        />
-        <circle cx="12" cy="12" r="2.2" fill="currentColor" />
-      </svg>
-    </span>
+    />
   );
 }
 

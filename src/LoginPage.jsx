@@ -1,11 +1,26 @@
 import { useState } from "react";
-import { ArrowLeft } from "lucide-react";
+import { ArrowLeft, GraduationCap, UserRound } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 import { apiRequest } from "./lib/api";
 
 const inputCls =
   "w-full rounded-[10px] border border-[#232B3E] bg-[#0B0E14] px-3.5 py-2.5 text-sm text-[#EDF0F7] placeholder-[#5F6B85] outline-none transition-colors focus:border-[#5B6CFA]";
 const labelCls = "mb-1.5 block text-xs font-medium text-[#98A4BC]";
+
+const EXAMPLE_ACCOUNTS = [
+  {
+    role: "O'quvchi",
+    username: "yolchi_demo_student",
+    password: "Student123",
+    icon: UserRound,
+  },
+  {
+    role: "Ustoz",
+    username: "yolchi_demo_teacher",
+    password: "Teacher123",
+    icon: GraduationCap,
+  },
+];
 
 export default function LoginPage({ onSuccess }) {
   const navigate = useNavigate();
@@ -44,12 +59,7 @@ export default function LoginPage({ onSuccess }) {
             <span>Bosh sahifaga</span>
           </button>
           <div className="flex items-center gap-2.5 text-base font-bold">
-            <span className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-[8px] bg-[#5B6CFA] text-white" aria-hidden="true">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
-                <path d="M12 2L14.8 9.2L22 12L14.8 14.8L12 22L9.2 14.8L2 12L9.2 9.2L12 2Z" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round" />
-                <circle cx="12" cy="12" r="2.2" fill="currentColor" />
-              </svg>
-            </span>
+            <img src="/logo.jpeg" alt="Yo'lchi" className="h-7 w-7 shrink-0 rounded-[8px] object-cover" />
             <span>Yo&apos;lchi</span>
           </div>
           <div className="w-24" />
@@ -100,6 +110,35 @@ export default function LoginPage({ onSuccess }) {
               {loading ? "Kirilmoqda..." : "Kirish"}
             </button>
           </form>
+
+          <div className="mt-5 border-t border-[#232B3E] pt-5">
+            <p className="mb-3 text-xs font-medium text-[#98A4BC]">Namunali hisoblar</p>
+            <div className="grid grid-cols-2 gap-3">
+              {EXAMPLE_ACCOUNTS.map((account) => {
+                const Icon = account.icon;
+                return (
+                  <button
+                    key={account.role}
+                    type="button"
+                    onClick={() => {
+                      setUsername(account.username);
+                      setPassword(account.password);
+                      setError("");
+                    }}
+                    className="flex items-center gap-2.5 rounded-[10px] border border-[#232B3E] bg-[#0B0E14] px-3 py-2.5 text-left transition-colors hover:border-[#5B6CFA]"
+                  >
+                    <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-[8px] bg-[#1B2232] text-[#98A4BC]">
+                      <Icon className="h-4 w-4" />
+                    </span>
+                    <span className="min-w-0">
+                      <span className="block text-xs font-semibold text-[#EDF0F7]">{account.role}</span>
+                      <span className="block truncate font-mono text-[11px] text-[#6F7C99]">@{account.username}</span>
+                    </span>
+                  </button>
+                );
+              })}
+            </div>
+          </div>
 
           <p className="mt-6 text-center text-sm text-[#98A4BC]">
             Hisobingiz yo&apos;qmi?{" "}

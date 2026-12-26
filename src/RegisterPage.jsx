@@ -108,12 +108,7 @@ export default function RegisterPage({ onSuccess }) {
             <span>Bosh sahifaga</span>
           </button>
           <div className="flex items-center gap-2.5 text-base font-bold">
-            <span className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-[8px] bg-[#5B6CFA] text-white" aria-hidden="true">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
-                <path d="M12 2L14.8 9.2L22 12L14.8 14.8L12 22L9.2 14.8L2 12L9.2 9.2L12 2Z" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round" />
-                <circle cx="12" cy="12" r="2.2" fill="currentColor" />
-              </svg>
-            </span>
+            <img src="/logo.jpeg" alt="Yo'lchi" className="h-7 w-7 shrink-0 rounded-[8px] object-cover" />
             <span>Yo&apos;lchi</span>
           </div>
           <div className="w-24" />

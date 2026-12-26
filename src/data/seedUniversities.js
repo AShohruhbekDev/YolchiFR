@@ -1,4 +1,4 @@
-const campusImage = "/assets/images/campus.svg";
+const campusImage = "/logo.jpeg";
 
 export const SEED_FIELDS = [
   { id: "computer-science", slug: "computer-science", name: "Kompyuter fanlari" },

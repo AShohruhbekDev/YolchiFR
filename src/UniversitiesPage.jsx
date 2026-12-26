@@ -22,7 +22,7 @@ function CampusImage({ src, alt, className = "", fallbackLabel }) {
       </div>
     );
   }
-  return <img src={src} alt={alt} referrerPolicy="no-referrer" onError={() => setFailed(true)} className={className} />;
+  return <img src="/logo.jpeg" alt={alt} onError={() => setFailed(true)} className={className} />;
 }
 
 export default function UniversitiesPage({

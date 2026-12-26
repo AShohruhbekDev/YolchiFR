@@ -35,21 +35,12 @@ const HIGHLIGHTS = [
 
 function BrandLogo({ size = 30 }) {
   return (
-    <span
-      className="inline-flex shrink-0 items-center justify-center rounded-[10px] bg-[#5B6CFA] text-white"
+    <img
+      src="/logo.jpeg"
+      alt="Yo'lchi"
+      className="inline-flex shrink-0 rounded-[10px] object-cover"
       style={{ width: size, height: size }}
-      aria-hidden="true"
-    >
-      <svg width={Math.round(size * 0.56)} height={Math.round(size * 0.56)} viewBox="0 0 24 24" fill="none">
-        <path
-          d="M12 2L14.8 9.2L22 12L14.8 14.8L12 22L9.2 14.8L2 12L9.2 9.2L12 2Z"
-          stroke="currentColor"
-          strokeWidth="1.8"
-          strokeLinejoin="round"
-        />
-        <circle cx="12" cy="12" r="2.2" fill="currentColor" />
-      </svg>
-    </span>
+    />
   );
 }
 
@@ -67,7 +58,7 @@ function CampusImage({ src, alt, className = "", fallbackLabel }) {
       </div>
     );
   }
-  return <img src={src} alt={alt} referrerPolicy="no-referrer" onError={() => setFailed(true)} className={className} />;
+  return <img src="/logo.jpeg" alt={alt} onError={() => setFailed(true)} className={className} />;
 }
 
 export default function LandingPage({ isAuthenticated }) {
@@ -260,7 +251,7 @@ export default function LandingPage({ isAuthenticated }) {
 
             <div className="relative overflow-hidden rounded-[20px] border border-[#232B3E] bg-[#121722]">
               <CampusImage
-                src="/assets/images/campus.svg"
+                src="/logo.jpeg"
                 alt="Zamonaviy xalqaro universitet hovlisi tongda"
                 fallbackLabel="Xalqaro universitet kampusi"
                 className="h-[320px] w-full object-cover lg:h-full lg:min-h-[420px]"
